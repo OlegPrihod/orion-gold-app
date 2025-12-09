@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>ORION QUANTUM 2.0 • One Screen App • Gold</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* ——— здесь идут стили (очень длинные) ——— */
+  </style>
+</head>
+<body>
+  <div class="app-frame">
+
+    <!-- HEADER -->
+    <header>
+      <div class="brand">
+        <div class="orion-logo"></div>
+        <div>
+          <div class="brand-title">ORION QUANTUM 2.0</div>
+          <div class="brand-sub">BUSINESS BRAIN • PARTNERS • GOLD</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="pill"><span class="pill-dot"></span> AUTOPILOT GOLD</div>
+        <div class="pill-small">Бизнес под ключ</div>
+      </div>
+    </header>
+
+    <!-- MAIN SYSTEM -->
+    <main>
+      <section id="screen-quiz" class="screen active">
+        <section class="hero">
+          <div class="hero-inner">
+            <div class="hero-title">Экосистема ORION</div>
+            <div class="hero-subtitle">Квиз → Регистрация → Кабинеты</div>
+            <div class="hero-tagline">Золотая версия</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-title">
+            Стартовый квиз
+            <span class="pill-step">3 шага</span>
+          </div>
+
+          <div class="quiz-steps">
+            <div class="quiz-step" data-step-bar="1"></div>
+            <div class="quiz-step" data-step-bar="2"></div>
+            <div class="quiz-step" data-step-bar="3"></div>
+          </div>
+
+          <!-- STEP 1 -->
+          <div class="quiz-step-view" data-step-view="1">
+            <div class="quiz-label">Выбери свою роль</div>
+            <div class="options-grid">
+              <button class="option" data-role="owner">👑 Собственник</button>
+              <button class="option" data-role="leadgen">🎯 Лидогенератор</button>
+              <button class="option" data-role="franchise">🚀 Франчайзи</button>
+              <button class="option" data-role="target">🎨 Таргетолог</button>
+              <button class="option" data-role="icebreaker">🧊 Ледоруб</button>
+              <button class="option" data-role="oleg">🛰 Олег</button>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="quiz-step-view" data-step-view="2" style="display:none;">
+            <div class="quiz-label">Что мешает развиваться?</div>
+            <div class="options-grid">
+              <button class="option" data-pain="no_leads">Нет потока лидов</button>
+              <button class="option" data-pain="no_structure">Нет структуры</button>
+              <button class="option" data-pain="solo">Делаю всё сам</button>
+              <button class="option" data-pain="no_team">Нет команды</button>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="quiz-step-view" data-step-view="3" style="display:none;">
+            <div class="quiz-label">К чему хочешь прийти?</div>
+            <div class="options-grid">
+              <button class="option" data-goal="profit_system">Прибыль + система</button>
+              <button class="option" data-goal="partner_network">Партнёры 10→100</button>
+              <button class="option" data-goal="leadgen_auto">Авто-лидогенерация</button>
+              <button class="option" data-goal="join_orion">Войти в ORION</button>
+            </div>
+          </div>
+
+          <div id="trajectory-block" class="trajectory" style="display:none;"></div>
+
+          <div class="btn-row">
+            <button id="quiz-back" class="btn btn-secondary" disabled>Назад</button>
+            <button id="quiz-next" class="btn btn-primary" disabled>Далее</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- SIGNUP -->
+      <section id="screen-signup" class="screen">
+        <section class="card">
+          <div class="section-title">Создание кабинета</div>
+          <div class="fields-grid">
+            <div class="field">
+              <label>Имя</label>
+              <input id="signup-name" />
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input id="signup-email" />
+            </div>
+            <div class="field">
+              <label>Пароль</label>
+              <input id="signup-password" type="password" />
+            </div>
+            <div class="field">
+              <label>Пин-код (4 цифры)</label>
+              <input id="signup-pin" maxlength="4" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-secondary" onclick="showScreen('screen-quiz')">Назад</button>
+            <button class="btn btn-primary" id="signup-submit">Создать кабинет</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section id="screen-dashboard" class="screen">
+        <div class="section-title">Кабинеты</div>
+
+        <div class="tabs" id="cabinet-tabs">
+          <button class="tab active" data-cabinet="owner">Собственник</button>
+          <button class="tab" data-cabinet="leadgen">Лидогенератор</button>
+          <button class="tab" data-cabinet="franchise">Франчайзи</button>
+          <button class="tab" data-cabinet="target">Таргетолог</button>
+          <button class="tab" data-cabinet="icebreaker">Ледоруб</button>
+          <button class="tab" data-cabinet="oleg">Олег</button>
+        </div>
+
+        <section id="cabinet-owner" class="cabinet active">
+          <div class="card">
+            <div class="section-title">Owner — показатели</div>
+            <p class="section-subtitle">Пример KPI</p>
+            <div class="kpi-grid">
+              <div class="kpi"><div class="kpi-label">Партнёры</div><div class="kpi-value">4</div></div>
+              <div class="kpi"><div class="kpi-label">Выручка</div><div class="kpi-value">2 000 €</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="cabinet-leadgen" class="cabinet">
+          <div class="card">
+            <div class="section-title">Лидогенератор</div>
+            <p class="section-subtitle">5–10 лидов в день</p>
+          </div>
+        </section>
+
+        <section id="cabinet-franchise" class="cabinet">
+          <div class="card">
+            <div class="section-title">Франчайзи</div>
+            <p>Финмодель, маржа, экономика.</p>
+          </div>
+        </section>
+
+        <section id="cabinet-target" class="cabinet">
+          <div class="card"><div class="section-title">Таргетолог</div></div>
+        </section>
+
+        <section id="cabinet-icebreaker" class="cabinet">
+          <div class="card"><div class="section-title">Ледоруб</div></div>
+        </section>
+
+        <section id="cabinet-oleg" class="cabinet">
+          <div class="card"><div class="section-title">Олег — HQ</div></div>
+        </section>
+
+      </section>
+    </main>
+  </div>
+
+<script>
+  /* ——— Здесь идёт весь JS (квиз, маршруты, переключение кабинетов) ——— */
+</script>
+
+</body>
+</html>
